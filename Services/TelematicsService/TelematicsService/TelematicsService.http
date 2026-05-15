@@ -1,0 +1,6 @@
+@TelematicsService_HostAddress = http://localhost:5007
+
+GET {{TelematicsService_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

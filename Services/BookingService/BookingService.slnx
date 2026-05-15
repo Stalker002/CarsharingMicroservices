@@ -1,0 +1,5 @@
+<Solution>
+	<Project Path="../../Shared/Shared.csproj"/>
+	<Project Path="BookingService.Domain/BookingService.Domain.csproj"/>
+	<Project Path="BookingService/BookingService.csproj"/>
+</Solution>
