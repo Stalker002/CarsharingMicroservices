@@ -89,3 +89,4 @@ Carsharing/.dotnet/.dotnet/
 /docs
 /Mobile/carsharing-tests.binlog
 /Mobile/dotnet-test-output.txt
+/Services/CarService/.junie/memory

@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="../../Shared/Shared.csproj" />
+  <Project Path="CarService.Domain/CarService.Domain.csproj" />
   <Project Path="CarService/CarService.csproj" />
 </Solution>

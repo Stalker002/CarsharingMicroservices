@@ -1,6 +1,6 @@
 ﻿namespace Shared.Enums;
 
-public enum FuelType
+public enum SpecificationCarFuelType
 {
     Бензин,
     Дизель,
