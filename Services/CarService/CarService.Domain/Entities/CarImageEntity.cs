@@ -5,14 +5,14 @@ namespace CarService.Domain.Entities;
 
 public class CarImageEntity
 {
-    private CarImageEntity(Guid id, Guid carId, Guid fileId, CarImageTypeEnum type, int sortOrder, DateTimeOffset createAt)
+    private CarImageEntity(Guid id, Guid carId, Guid fileId, CarImageTypeEnum type, int sortOrder, DateTimeOffset createdAt)
     {
         Id = id;
         CarId = carId;
         FileId = fileId;
         Type = type;
         SortOrder = sortOrder;
-        CreateAt = createAt;
+        CreatedAt = createdAt;
     }
 
     public Guid Id { get; private set; }
@@ -20,7 +20,7 @@ public class CarImageEntity
     public Guid FileId { get; private set; }
     public CarImageTypeEnum Type { get; private set; }
     public int SortOrder { get; private set; }
-    public DateTimeOffset CreateAt { get; private set; }
+    public DateTimeOffset CreatedAt { get; private set; }
 
     public static Result<CarImageEntity> Create(Guid carId, Guid fileId,  CarImageTypeEnum type,  int sortOrder)
     {
