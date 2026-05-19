@@ -1,9 +1,10 @@
+using Shared.Abstraction;
 using Shared.Enums;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class CarImageEntity
+public class CarImageEntity : IEntity
 {
     private CarImageEntity(Guid id, Guid carId, Guid fileId, CarImageTypeEnum type, int sortOrder, DateTimeOffset createdAt)
     {

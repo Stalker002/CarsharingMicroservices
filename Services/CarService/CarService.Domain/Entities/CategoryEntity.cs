@@ -1,16 +1,18 @@
+using Shared.Abstraction;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class CategoryEntity
+public class CategoryEntity : IEntity
 {
-    private CategoryEntity(Guid id, string name, string? description, int sortOrder, bool isActive)
+    private CategoryEntity(Guid id, string name, string? description, int sortOrder, bool isActive, DateTimeOffset createdAt)
     {
         Id = id;
         Name = name;
         Description = description;
         SortOrder = sortOrder;
         IsActive = isActive;
+        CreatedAt = createdAt;
     }
 
     public Guid Id { get; private set; }
@@ -18,6 +20,7 @@ public class CategoryEntity
     public string? Description { get; private set; }
     public int SortOrder { get; private set; }
     public bool IsActive { get; private set; }
+    public DateTimeOffset CreatedAt { get; private set; }
 
     public static Result<CategoryEntity> Create(
         string name, string? description, int sortOrder, bool isActive
@@ -48,7 +51,8 @@ public class CategoryEntity
             name, 
             description, 
             sortOrder, 
-            isActive);
+            isActive,
+            DateTimeOffset.Now);
 
         return Result<CategoryEntity>.Success(category);
     }

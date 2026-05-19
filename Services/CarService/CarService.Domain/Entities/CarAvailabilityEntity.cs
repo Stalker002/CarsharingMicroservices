@@ -1,11 +1,12 @@
+using Shared.Abstraction;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class CarAvailabilityEntity
+public class CarAvailabilityEntity : IEntity
 {
     private CarAvailabilityEntity(Guid id, Guid carId, bool isAvailable, string? reason, Guid? reservedByBookingId,
-        Guid? currentTripId, DateTimeOffset updatedAt)
+        Guid? currentTripId, DateTimeOffset? updatedAt, DateTimeOffset createdAt)
     {
         Id = id;
         CarId = carId;
@@ -14,6 +15,7 @@ public class CarAvailabilityEntity
         ReservedByBookingId = reservedByBookingId;
         CurrentTripId = currentTripId;
         UpdatedAt = updatedAt;
+        CreatedAt = createdAt;
     }
 
     public Guid Id { get; private set; }
@@ -22,8 +24,8 @@ public class CarAvailabilityEntity
     public string? Reason { get; private set; }
     public Guid? ReservedByBookingId { get; private set; }
     public Guid? CurrentTripId { get; private set; }
-    public DateTimeOffset UpdatedAt { get; private set; }
-
+    public DateTimeOffset? UpdatedAt { get; private set; }
+    public DateTimeOffset CreatedAt { get; private set; }
 
     public static Result<CarAvailabilityEntity> Create(
         Guid carId, bool isAvailable, string? reason, Guid? reservedByBookingId, Guid? currentTripId
@@ -51,6 +53,7 @@ public class CarAvailabilityEntity
             reason,
             reservedByBookingId,
             currentTripId,
+            null,
             DateTimeOffset.UtcNow);
 
         return Result<CarAvailabilityEntity>.Success(carAvailability);

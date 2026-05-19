@@ -1,13 +1,14 @@
 using System.Drawing;
+using Shared.Abstraction;
 using Shared.Enums;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class CarLocationSnapshotEntity
+public class CarLocationSnapshotEntity : IEntity
 {
     private CarLocationSnapshotEntity(Guid id, Guid carId, Point location, decimal? speedKmh,
-        SnapshotSourceEnum source, DateTimeOffset recordedAt, DateTimeOffset receivedAt)
+        SnapshotSourceEnum source, DateTimeOffset recordedAt, DateTimeOffset receivedAt, DateTimeOffset createdAt)
     {
         Id = id;
         CarId = carId;
@@ -16,6 +17,7 @@ public class CarLocationSnapshotEntity
         Source = source;
         RecordedAt = recordedAt;
         ReceivedAt = receivedAt;
+        CreatedAt =  createdAt;
     }
 
     public Guid Id { get; private set; }
@@ -25,6 +27,7 @@ public class CarLocationSnapshotEntity
     public SnapshotSourceEnum Source { get; private set; }
     public DateTimeOffset RecordedAt { get; private set; }
     public DateTimeOffset ReceivedAt { get; private set; }
+    public DateTimeOffset CreatedAt { get; private set; }
 
     public static Result<CarLocationSnapshotEntity> Create(Guid carId, Point location, decimal? speedKmh,
         SnapshotSourceEnum source, DateTimeOffset recordedAt, DateTimeOffset receivedAt)
@@ -66,6 +69,7 @@ public class CarLocationSnapshotEntity
             speedKmh,
             source,
             recordedAt,
+            DateTimeOffset.Now,
             DateTimeOffset.Now);
 
         return Result<CarLocationSnapshotEntity>.Success(carAvailability);

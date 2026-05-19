@@ -1,12 +1,13 @@
+using Shared.Abstraction;
 using Shared.Enums;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class FuelLevelSnapshotEntity
+public class FuelLevelSnapshotEntity : IEntity
 {
     private FuelLevelSnapshotEntity(Guid id, Guid carId, FuelLevelUnitEnum unit, decimal fuelLevel,
-        SnapshotSourceEnum source, DateTimeOffset recordedAt, DateTimeOffset receivedAt)
+        SnapshotSourceEnum source, DateTimeOffset recordedAt, DateTimeOffset receivedAt, DateTimeOffset createdAt)
     {
         Id = id;
         CarId = carId;
@@ -15,6 +16,7 @@ public class FuelLevelSnapshotEntity
         Source = source;
         RecordedAt = recordedAt;
         ReceivedAt = receivedAt;
+        CreatedAt =  createdAt;
     }
 
     public Guid Id { get; private set; }
@@ -24,6 +26,7 @@ public class FuelLevelSnapshotEntity
     public SnapshotSourceEnum Source { get; private set; }
     public DateTimeOffset RecordedAt { get; private set; }
     public DateTimeOffset ReceivedAt { get; private set; }
+    public DateTimeOffset CreatedAt { get; private set; }
 
     public static Result<FuelLevelSnapshotEntity> Create(Guid carId, FuelLevelUnitEnum unit, decimal fuelLevel,
         SnapshotSourceEnum source, DateTimeOffset recordedAt, DateTimeOffset receivedAt)
@@ -65,6 +68,7 @@ public class FuelLevelSnapshotEntity
             fuelLevel,
             source,
             recordedAt,
+            DateTimeOffset.Now,
             DateTimeOffset.Now);
 
         return Result<FuelLevelSnapshotEntity>.Success(carAvailability);

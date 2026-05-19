@@ -1,14 +1,15 @@
 using System.Drawing;
+using Shared.Abstraction;
 using Shared.Enums;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class CarEntity
+public class CarEntity : IEntity
 {
     private CarEntity(Guid id, Guid categoryId, Guid specificationId, Guid? tariffId, Guid? telematicsDeviceId, CarStatusEnum status,
         string vin, string licensePlate, string? locationText, Point? location, decimal fuelLevel, decimal? mileageKm,
-        Guid? imageFileId, DateTimeOffset createdAt)
+        Guid? imageFileId, DateTimeOffset createdAt, DateTimeOffset? updatedAt)
     {
         Id = id;
         CategoryId = categoryId;
@@ -24,6 +25,7 @@ public class CarEntity
         MileageKm = mileageKm;
         ImageFileId = imageFileId;
         CreatedAt = createdAt;
+        UpdatedAt = updatedAt;
     }
 
     public Guid Id { get; private set; }
@@ -108,7 +110,8 @@ public class CarEntity
             fuelLevel,
             mileageKm,
             imageFileId,
-            DateTimeOffset.UtcNow);
+            DateTimeOffset.UtcNow,
+            null);
 
         return Result<CarEntity>.Success(car);
     }

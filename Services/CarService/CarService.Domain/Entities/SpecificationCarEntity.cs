@@ -1,12 +1,13 @@
+using Shared.Abstraction;
 using Shared.Enums;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class SpecificationCarEntity
+public class SpecificationCarEntity : IEntity
 {
     private SpecificationCarEntity(Guid id, string brand, string model, int year, string? color,
-        SpecificationCarFuelType fuelType, int? seats, int? enginePowerHp, string? description)
+        SpecificationCarFuelType fuelType, int? seats, int? enginePowerHp, string? description, DateTimeOffset createdAt)
     {
         Id = id;
         Brand = brand;
@@ -17,6 +18,7 @@ public class SpecificationCarEntity
         Seats = seats;
         EnginePowerHp = enginePowerHp;
         Description = description;
+        CreatedAt = createdAt;
     }
 
     public Guid Id { get; private set; }
@@ -28,7 +30,7 @@ public class SpecificationCarEntity
     public int? Seats { get; private set; }
     public int? EnginePowerHp { get; private set; }
     public string? Description { get; private set; }
-
+    public DateTimeOffset CreatedAt { get; private set; }
 
     public static Result<SpecificationCarEntity> Create(
         string brand, string model, int year, string? color, SpecificationCarFuelType fuelType, int? seats,
@@ -79,7 +81,8 @@ public class SpecificationCarEntity
             fuelType,
             seats,
             enginePowerHp,
-            description
+            description,
+            DateTimeOffset.UtcNow
         );
 
         return Result<SpecificationCarEntity>.Success(specificationCar);

@@ -1,9 +1,10 @@
+using Shared.Abstraction;
 using Shared.Enums;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class CarDamageReportEntity
+public class CarDamageReportEntity : IEntity
 {
     private CarDamageReportEntity(Guid id, Guid carId, Guid? tripId, Guid? reportedByClientId, string description,
         CarDamageReportSeverityEnum severity, CarDamageReportStatusEnum status, DateTimeOffset createdAt)

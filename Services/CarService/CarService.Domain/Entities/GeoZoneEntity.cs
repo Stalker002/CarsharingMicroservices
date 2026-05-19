@@ -1,10 +1,11 @@
 using NetTopologySuite.Geometries;
+using Shared.Abstraction;
 using Shared.Enums;
 using Shared.Results;
 
 namespace CarService.Domain.Entities;
 
-public class GeoZoneEntity
+public class GeoZoneEntity : IEntity
 {
     private GeoZoneEntity(Guid id, string name, GeoZoneTypeEnum type, Polygon area, bool isActive,
         DateTimeOffset createdAt)
