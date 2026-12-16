@@ -3,4 +3,5 @@
   <Project Path="TelematicsService.Application/TelematicsService.Application.csproj" />
   <Project Path="TelematicsService.Domain/TelematicsService.Domain.csproj" />
   <Project Path="TelematicsService.Infrastructure/TelematicsService.Infrastructure.csproj" />
+  <Project Path="TelematicsService.Tests/TelematicsService.Tests.csproj" />
 </Solution>
