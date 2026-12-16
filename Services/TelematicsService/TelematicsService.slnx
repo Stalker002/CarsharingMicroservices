@@ -1,3 +1,6 @@
 <Solution>
-  <Project Path="TelematicsService/TelematicsService.csproj" />
+  <Project Path="TelematicsService.Api/TelematicsService.Api.csproj" />
+  <Project Path="TelematicsService.Application/TelematicsService.Application.csproj" />
+  <Project Path="TelematicsService.Domain/TelematicsService.Domain.csproj" />
+  <Project Path="TelematicsService.Infrastructure/TelematicsService.Infrastructure.csproj" />
 </Solution>
