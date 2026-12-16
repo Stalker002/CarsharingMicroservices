@@ -9,6 +9,7 @@ services:
       - "5438:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ./Services/TelematicsService/docker/postgres/init-telematics-db.sql:/docker-entrypoint-initdb.d/20-init-telematics-db.sql:ro
       # - ../Database/dump.sql:/docker-entrypoint-initdb.d/dump.sql
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-Carsharing}" ]
@@ -42,6 +43,41 @@ services:
         condition: service_healthy
       minio:
         condition: service_healthy
+
+  telematics-service:
+    build:
+      context: .
+      dockerfile: Services/TelematicsService/TelematicsService.Api/Dockerfile
+    ports:
+      - "5007:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Staging}
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__TelematicsDb=Host=postgres;Port=5432;Database=carsharing_telematics;Username=${POSTGRES_USER:-postgres};Password=${POSTGRES_PASSWORD}
+      - RabbitMq__Host=rabbitmq
+      - RabbitMq__User=${RABBITMQ_DEFAULT_USER:-guest}
+      - RabbitMq__Password=${RABBITMQ_DEFAULT_PASS:-guest}
+      - Telematics__OnlineTimeoutSeconds=${TELEMATICS_ONLINE_TIMEOUT_SECONDS:-90}
+      - Telematics__DefaultTelemetryIntervalSeconds=${TELEMATICS_DEFAULT_INTERVAL_SECONDS:-10}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER:-guest}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS:-guest}
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 10s
+      timeout: 10s
+      retries: 5
 
   minio:
     image: minio/minio
