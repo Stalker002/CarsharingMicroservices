@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Authentication.Negotiate;
-
 namespace API_Gateway
 {
     public class Program
@@ -10,17 +8,18 @@ namespace API_Gateway
 
             builder.Services.AddControllers();
             builder.Services.AddOpenApi();
+            builder.Services.AddAuthorization();
 
-            builder.Services.AddAuthentication(NegotiateDefaults.AuthenticationScheme)
-                .AddNegotiate();
-
-            builder.Services.AddAuthorization(options =>
+            builder.Services.AddCors(options =>
             {
-                options.FallbackPolicy = options.DefaultPolicy;
+                options.AddPolicy("AllowAll", policy =>
+                    policy.AllowAnyOrigin()
+                        .AllowAnyMethod()
+                        .AllowAnyHeader());
             });
 
             builder.Services.AddReverseProxy()
-    .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
+                .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
 
             var app = builder.Build();
 
@@ -29,11 +28,18 @@ namespace API_Gateway
                 app.MapOpenApi();
             }
 
+            app.UseCors("AllowAll");
             app.UseAuthorization();
 
-            app.UseCors("AllowAll");
+            app.MapGet("/health", () => Results.Ok(new
+            {
+                service = "API_Gateway",
+                status = "Healthy",
+                utcNow = DateTimeOffset.UtcNow
+            }));
 
             app.MapControllers();
+            app.MapReverseProxy();
 
             app.Run();
         }

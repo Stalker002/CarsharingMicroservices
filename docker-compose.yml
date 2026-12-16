@@ -22,6 +22,8 @@ services:
     build:
       context: .
       dockerfile: API_Gateway/Dockerfile
+    ports:
+      - "5000:80"
     environment:
       - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Staging}
       - ASPNETCORE_URLS=http://+:80
@@ -43,6 +45,8 @@ services:
         condition: service_healthy
       minio:
         condition: service_healthy
+      telematics-service:
+        condition: service_started
 
   telematics-service:
     build:
