@@ -1,0 +1,11 @@
+namespace CarService.Options;
+
+public sealed class RabbitMqOptions
+{
+    public const string SectionName = "RabbitMq";
+
+    public bool Enabled { get; set; } = true;
+    public string Host { get; set; } = "localhost";
+    public string User { get; set; } = "guest";
+    public string Password { get; set; } = "guest";
+}
